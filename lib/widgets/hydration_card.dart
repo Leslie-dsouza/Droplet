@@ -52,10 +52,7 @@ class HydrationCard extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                Text(
-                  subtitle,
-                  style: const TextStyle(color: Colors.white38),
-                ),
+                Text(subtitle, style: const TextStyle(color: Colors.white38)),
               ],
             ),
           ),

@@ -4,10 +4,7 @@ import '../widgets/droplet_icon.dart';
 import '../widgets/next_button.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({
-    super.key,
-    required this.onFinished,
-  });
+  const OnboardingScreen({super.key, required this.onFinished});
 
   final VoidCallback onFinished;
 
@@ -23,20 +20,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _PageData(
       title: 'Droplet',
       subtitle: 'Stay hydrated. Feel amazing.',
-      description:
-          'Your personal hydration companion.\nSet reminders, track your intake, and\nbuild healthy habits — one sip at a time. 💧',
+      description: 'Your personal hydration companion.\nSet reminders, track your intake, and\nbuild healthy habits — one sip at a time. 💧',
     ),
     _PageData(
       title: 'Make hydration personal.',
       subtitle: 'Set your goal. Build your habit.',
-      description:
-          'Choose a daily target that fits your routine\nand let Droplet help you stay consistent.',
+      description: 'Choose a daily target that fits your routine\nand let Droplet help you stay consistent.',
     ),
     _PageData(
       title: 'Never forget to hydrate.',
       subtitle: 'Gentle reminders, better habits.',
-      description:
-          'Get helpful reminders throughout your day\nso hydration becomes effortless.',
+      description: 'Get helpful reminders throughout your day\nso hydration becomes effortless.',
     ),
   ];
 
@@ -58,10 +52,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Align(
                   alignment: Alignment.topRight,
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                      top: 8,
-                      right: 20,
-                    ),
+                    padding: const EdgeInsets.only(top: 8, right: 20),
                     child: TextButton(
                       onPressed: widget.onFinished,
                       child: const Text(
@@ -110,9 +101,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           const SizedBox(height: 25),
                           Container(
-                            margin: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                            ),
+                            margin: const EdgeInsets.symmetric(horizontal: 14),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 18,
                               vertical: 17,

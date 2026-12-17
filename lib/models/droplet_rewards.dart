@@ -1,11 +1,8 @@
-
 class DropletRewards {
   static const int xpPerCompletedDay = 25;
   static const int xpPerLevel = 100;
 
-  static int calculateXp({
-    required int completedDays,
-  }) {
+  static int calculateXp({required int completedDays}) {
     return completedDays * xpPerCompletedDay;
   }
 

@@ -38,10 +38,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _data = widget.initialData;
   }
 
-  Future<void> _save(
-    HydrationData data, {
-    bool schedule = true,
-  }) async {
+  Future<void> _save(HydrationData data, {bool schedule = true}) async {
     if (!mounted) return;
 
     setState(() {
@@ -75,15 +72,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
 
     final reachedGoal =
-        previousIntake < _data.dailyGoal &&
-        newIntake >= _data.dailyGoal;
+        previousIntake < _data.dailyGoal && newIntake >= _data.dailyGoal;
 
-    await _save(
-      _data.copyWith(
-        history: history,
-        logs: logs,
-      ),
-    );
+    await _save(_data.copyWith(history: history, logs: logs));
 
     if (!mounted) return;
 
@@ -109,8 +100,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     });
 
     // Remove the latest drink's actual amount, including custom cup sizes.
-    final amountToRemove =
-        index >= 0 ? logs[index].amountMl : _data.glassSize;
+    final amountToRemove = index >= 0 ? logs[index].amountMl : _data.glassSize;
     final newAmount = (current - amountToRemove).clamp(0, current).toInt();
     history[key] = newAmount;
 
@@ -118,12 +108,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       logs.removeAt(index);
     }
 
-    await _save(
-      _data.copyWith(
-        history: history,
-        logs: logs,
-      ),
-    );
+    await _save(_data.copyWith(history: history, logs: logs));
   }
 
   Future<void> _saveSettings(HydrationData data) async {
@@ -138,9 +123,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (!mounted) return;
 
     navigator.pushAndRemoveUntil(
-      MaterialPageRoute(
-        builder: (_) => const _RestartMessage(),
-      ),
+      MaterialPageRoute(builder: (_) => const _RestartMessage()),
       (route) => false,
     );
   }
@@ -162,11 +145,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final pages = <Widget>[
       _home(),
       StatisticsScreen(data: _data),
-      SettingsScreen(
-        data: _data,
-        onSave: _saveSettings,
-        onReset: _resetApp,
-      ),
+      SettingsScreen(data: _data, onSave: _saveSettings, onReset: _resetApp),
     ];
 
     return Scaffold(
@@ -238,10 +217,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final message = goalReached
         ? 'Daily goal crushed! 🎉'
         : percent >= 80
-            ? 'Almost there — keep it up! 🔥'
-            : percent >= 50
-                ? 'Great progress — keep going! 💪'
-                : 'Every sip counts — keep going! 💧';
+        ? 'Almost there — keep it up! 🔥'
+        : percent >= 50
+        ? 'Great progress — keep going! 💪'
+        : 'Every sip counts — keep going! 💧';
 
     final cups = _quickCupSizes;
 
@@ -259,10 +238,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       Text(
                         'Good day 👋',
-                        style: TextStyle(
-                          color: Colors.white54,
-                          fontSize: 14,
-                        ),
+                        style: TextStyle(color: Colors.white54, fontSize: 14),
                       ),
                       SizedBox(height: 3),
                       Text(
@@ -279,8 +255,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   height: 48,
                   width: 48,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF49C8FF)
-                        .withValues(alpha: 0.12),
+                    color: const Color(0xFF49C8FF).withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -343,10 +318,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
             const SizedBox(height: 10),
-            _QuickCupRow(
-              cups: cups,
-              onAdd: _addWater,
-            ),
+            _QuickCupRow(cups: cups, onAdd: _addWater),
             const SizedBox(height: 18),
             ProgressCard(
               intake: _data.todayIntake,
@@ -382,9 +354,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               currentStreak: _data.currentStreak,
             ),
             const SizedBox(height: 14),
-            _TodayLogPreview(
-              logs: _data.todayLogs,
-            ),
+            _TodayLogPreview(logs: _data.todayLogs),
           ],
         ),
       ),
@@ -393,10 +363,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 }
 
 class _QuickCupRow extends StatelessWidget {
-  const _QuickCupRow({
-    required this.cups,
-    required this.onAdd,
-  });
+  const _QuickCupRow({required this.cups, required this.onAdd});
 
   final List<int> cups;
   final Future<void> Function(int amount) onAdd;
@@ -412,20 +379,15 @@ class _QuickCupRow extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: cups.length,
-        separatorBuilder: (_, index) =>
-            const SizedBox(width: 8),
+        separatorBuilder: (_, index) => const SizedBox(width: 8),
         itemBuilder: (_, index) {
           final cup = cups[index];
 
           return OutlinedButton(
             onPressed: () => onAdd(cup),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-              ),
-              side: const BorderSide(
-                color: Colors.white10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13),
+              side: const BorderSide(color: Colors.white10),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -439,9 +401,7 @@ class _QuickCupRow extends StatelessWidget {
 }
 
 class _TodayLogPreview extends StatelessWidget {
-  const _TodayLogPreview({
-    required this.logs,
-  });
+  const _TodayLogPreview({required this.logs});
 
   final List<DrinkLog> logs;
 
@@ -452,67 +412,49 @@ class _TodayLogPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF102A4A),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: Colors.white10,
-        ),
+        border: Border.all(color: Colors.white10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'Today\'s drinks',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
           if (logs.isEmpty)
             const Text(
               'No drinks logged yet.',
-              style: TextStyle(
-                color: Colors.white54,
-              ),
+              style: TextStyle(color: Colors.white54),
             )
           else
-            ...logs.reversed.take(4).map(
-              (log) {
-                final local = log.timestamp.toLocal();
+            ...logs.reversed.take(4).map((log) {
+              final local = log.timestamp.toLocal();
 
-                final time =
-                    '${local.hour.toString().padLeft(2, '0')}:'
-                    '${local.minute.toString().padLeft(2, '0')}';
+              final time =
+                  '${local.hour.toString().padLeft(2, '0')}:'
+                  '${local.minute.toString().padLeft(2, '0')}';
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 5,
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.water_drop_rounded,
-                        color: Color(0xFF49C8FF),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 9),
-                      Text(
-                        '${log.amountMl} ml',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        time,
-                        style: const TextStyle(
-                          color: Colors.white54,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.water_drop_rounded,
+                      color: Color(0xFF49C8FF),
+                      size: 18,
+                    ),
+                    const SizedBox(width: 9),
+                    Text(
+                      '${log.amountMl} ml',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const Spacer(),
+                    Text(time, style: const TextStyle(color: Colors.white54)),
+                  ],
+                ),
+              );
+            }),
         ],
       ),
     );
@@ -535,8 +477,7 @@ class _ActionButton extends StatefulWidget {
   final bool success;
 
   @override
-  State<_ActionButton> createState() =>
-      _ActionButtonState();
+  State<_ActionButton> createState() => _ActionButtonState();
 }
 
 class _ActionButtonState extends State<_ActionButton> {
@@ -571,35 +512,26 @@ class _ActionButtonState extends State<_ActionButton> {
           decoration: BoxDecoration(
             gradient: widget.success
                 ? const LinearGradient(
-                    colors: [
-                      Color(0xFF35C84B),
-                      Color(0xFF74DF68),
-                    ],
+                    colors: [Color(0xFF35C84B), Color(0xFF74DF68)],
                   )
                 : widget.secondary
-                    ? null
-                    : const LinearGradient(
-                        colors: [
-                          Color(0xFF49C8FF),
-                          Color(0xFF238BFF),
-                        ],
-                      ),
+                ? null
+                : const LinearGradient(
+                    colors: [Color(0xFF49C8FF), Color(0xFF238BFF)],
+                  ),
             color: widget.success
                 ? null
                 : widget.secondary
-                    ? const Color(0xFF102A4A)
-                    : null,
+                ? const Color(0xFF102A4A)
+                : null,
             borderRadius: BorderRadius.circular(19),
             border: Border.all(
-              color: widget.secondary
-                  ? Colors.white10
-                  : Colors.transparent,
+              color: widget.secondary ? Colors.white10 : Colors.transparent,
             ),
             boxShadow: widget.success
                 ? [
                     BoxShadow(
-                      color: const Color(0xFF4ED45C)
-                          .withValues(alpha: 0.28),
+                      color: const Color(0xFF4ED45C).withValues(alpha: 0.28),
                       blurRadius: 20,
                       spreadRadius: 1,
                     ),
@@ -607,8 +539,7 @@ class _ActionButtonState extends State<_ActionButton> {
                 : null,
           ),
           child: Row(
-            mainAxisAlignment:
-                MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 widget.icon,
@@ -656,18 +587,13 @@ class _RestartMessage extends StatelessWidget {
               Text(
                 'Droplet data was reset.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
               SizedBox(height: 8),
               Text(
                 'Restart the app to begin again.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white54,
-                ),
+                style: TextStyle(color: Colors.white54),
               ),
             ],
           ),

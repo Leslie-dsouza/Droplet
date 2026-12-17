@@ -1,12 +1,9 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 class RewardCelebration extends StatefulWidget {
-  const RewardCelebration({
-    super.key,
-    required this.visible,
-    this.onFinished,
-  });
+  const RewardCelebration({super.key, required this.visible, this.onFinished});
 
   final bool visible;
   final VoidCallback? onFinished;
@@ -98,10 +95,7 @@ class _ConfettiPiece {
 }
 
 class _ConfettiPainter extends CustomPainter {
-  _ConfettiPainter({
-    required this.progress,
-    required this.pieces,
-  });
+  _ConfettiPainter({required this.progress, required this.pieces});
 
   final double progress;
   final List<_ConfettiPiece> pieces;
@@ -115,20 +109,22 @@ class _ConfettiPainter extends CustomPainter {
 
       final startX = size.width * piece.x;
       final startY = size.height * 0.16;
-      final spread = (piece.seed % 2 == 0 ? 1 : -1) *
-          (25 + (piece.seed % 9) * 9);
+      final spread =
+          (piece.seed % 2 == 0 ? 1 : -1) * (25 + (piece.seed % 9) * 9);
 
-      final x = startX +
+      final x =
+          startX +
           spread * math.sin(local * math.pi) +
           math.sin(local * math.pi * 3 + piece.seed) * 9;
 
-      final y = startY +
-          local * size.height * (0.48 + (piece.seed % 5) * 0.055);
+      final y =
+          startY + local * size.height * (0.48 + (piece.seed % 5) * 0.055);
 
       final opacity = (1 - local).clamp(0.0, 1.0);
       final paint = Paint()
-        ..color = _colors[piece.seed % _colors.length]
-            .withValues(alpha: opacity * 0.95);
+        ..color = _colors[piece.seed % _colors.length].withValues(
+          alpha: opacity * 0.95,
+        );
 
       canvas.save();
       canvas.translate(x, y);

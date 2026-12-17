@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/hydration_data.dart';
 
 class CupSizesScreen extends StatefulWidget {
-  const CupSizesScreen({
-    super.key,
-    required this.data,
-    required this.onSave,
-  });
+  const CupSizesScreen({super.key, required this.data, required this.onSave});
 
   final HydrationData data;
   final ValueChanged<HydrationData> onSave;
@@ -21,7 +17,16 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
   late int _defaultCup;
 
   static const List<int> _presets = [
-    100, 150, 200, 250, 300, 400, 500, 600, 750, 1000
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    750,
+    1000,
   ];
 
   @override
@@ -48,12 +53,7 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
 
     final selected = cups.contains(_defaultCup) ? _defaultCup : cups.first;
 
-    widget.onSave(
-      widget.data.copyWith(
-        customCups: cups,
-        glassSize: selected,
-      ),
-    );
+    widget.onSave(widget.data.copyWith(customCups: cups, glassSize: selected));
   }
 
   Future<void> _addCustom() async {
@@ -220,18 +220,12 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
             const SizedBox(height: 20),
             const Text(
               'Your sizes',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 5),
             const Text(
               'Tap a size to make it your default.',
-              style: TextStyle(
-                color: Colors.white54,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Colors.white54, fontSize: 13),
             ),
             const SizedBox(height: 12),
             ..._cups.map(_buildCupTile),
@@ -250,10 +244,7 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
             const SizedBox(height: 24),
             const Text(
               'Quick presets',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -295,10 +286,7 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.star_rounded,
-                    color: Color(0xFF49C8FF),
-                  ),
+                  const Icon(Icons.star_rounded, color: Color(0xFF49C8FF)),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -339,8 +327,7 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
         child: ListTile(
           onTap: () => _selectDefault(value),
           leading: CircleAvatar(
-            backgroundColor:
-                const Color(0xFF49C8FF).withValues(alpha: 0.12),
+            backgroundColor: const Color(0xFF49C8FF).withValues(alpha: 0.12),
             child: const Icon(
               Icons.local_drink_rounded,
               color: Color(0xFF49C8FF),
@@ -352,10 +339,7 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
           ),
           subtitle: Text(
             selected ? 'Default cup' : 'Tap to make default',
-            style: const TextStyle(
-              color: Colors.white54,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
           ),
           trailing: PopupMenuButton<String>(
             onSelected: (action) {
@@ -366,14 +350,8 @@ class _CupSizesScreenState extends State<CupSizesScreen> {
               }
             },
             itemBuilder: (_) => const [
-              PopupMenuItem(
-                value: 'edit',
-                child: Text('Edit'),
-              ),
-              PopupMenuItem(
-                value: 'delete',
-                child: Text('Delete'),
-              ),
+              PopupMenuItem(value: 'edit', child: Text('Edit')),
+              PopupMenuItem(value: 'delete', child: Text('Delete')),
             ],
           ),
         ),
@@ -446,10 +424,7 @@ class _CupSizeDialogState extends State<_CupSizeDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
-        FilledButton(
-          onPressed: _submit,
-          child: const Text('Save'),
-        ),
+        FilledButton(onPressed: _submit, child: const Text('Save')),
       ],
     );
   }
@@ -467,10 +442,7 @@ class _WaterIcon extends StatelessWidget {
         color: const Color(0xFF49C8FF).withValues(alpha: 0.12),
         shape: BoxShape.circle,
       ),
-      child: const Icon(
-        Icons.water_drop_rounded,
-        color: Color(0xFF49C8FF),
-      ),
+      child: const Icon(Icons.water_drop_rounded, color: Color(0xFF49C8FF)),
     );
   }
 }

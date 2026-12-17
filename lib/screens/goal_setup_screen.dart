@@ -102,10 +102,7 @@ class _GoalSetupScreenState extends State<GoalSetupScreen> {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.local_drink_rounded,
-                  color: Color(0xFF49C8FF),
-                ),
+                const Icon(Icons.local_drink_rounded, color: Color(0xFF49C8FF)),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(

@@ -5,10 +5,7 @@ import 'package:flutter/material.dart';
 import '../models/hydration_data.dart';
 
 class StatisticsScreen extends StatelessWidget {
-  const StatisticsScreen({
-    super.key,
-    required this.data,
-  });
+  const StatisticsScreen({super.key, required this.data});
 
   final HydrationData data;
 
@@ -16,10 +13,12 @@ class StatisticsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final values = _getWeekValues();
     final average = _average(values);
-    final completedDays =
-        values.where((value) => value >= data.dailyGoal).length;
-    final completion =
-        values.isEmpty ? 0 : ((completedDays / values.length) * 100).round();
+    final completedDays = values
+        .where((value) => value >= data.dailyGoal)
+        .length;
+    final completion = values.isEmpty
+        ? 0
+        : ((completedDays / values.length) * 100).round();
 
     return SafeArea(
       child: ListView(
@@ -27,18 +26,12 @@ class StatisticsScreen extends StatelessWidget {
         children: [
           const Text(
             'Your Progress',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 5),
           const Text(
             'Track your hydration journey',
-            style: TextStyle(
-              color: Colors.white54,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: Colors.white54, fontSize: 14),
           ),
           const SizedBox(height: 24),
           Row(
@@ -69,10 +62,7 @@ class StatisticsScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          _WeeklyChart(
-            values: values,
-            goal: data.dailyGoal,
-          ),
+          _WeeklyChart(values: values, goal: data.dailyGoal),
           const SizedBox(height: 18),
           _InsightCard(
             average: average,
@@ -88,9 +78,7 @@ class StatisticsScreen extends StatelessWidget {
 
   List<int> _getWeekValues() {
     final today = DateTime.now();
-    final monday = today.subtract(
-      Duration(days: today.weekday - 1),
-    );
+    final monday = today.subtract(Duration(days: today.weekday - 1));
 
     return List.generate(7, (index) {
       final date = monday.add(Duration(days: index));
@@ -108,10 +96,7 @@ class StatisticsScreen extends StatelessWidget {
       return 0;
     }
 
-    final total = values.fold<int>(
-      0,
-      (sum, value) => sum + value,
-    );
+    final total = values.fold<int>(0, (sum, value) => sum + value);
 
     return (total / values.length).round();
   }
@@ -141,30 +126,20 @@ class _StatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: const Color(0xFF49C8FF),
-            size: 20,
-          ),
+          Icon(icon, color: const Color(0xFF49C8FF), size: 20),
           const Spacer(),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: const TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-              ),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900),
             ),
           ),
           const SizedBox(height: 2),
           Text(
             title,
-            style: const TextStyle(
-              color: Colors.white54,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: Colors.white54, fontSize: 11),
           ),
         ],
       ),
@@ -173,10 +148,7 @@ class _StatCard extends StatelessWidget {
 }
 
 class _WeeklyChart extends StatelessWidget {
-  const _WeeklyChart({
-    required this.values,
-    required this.goal,
-  });
+  const _WeeklyChart({required this.values, required this.goal});
 
   final List<int> values;
   final int goal;
@@ -206,18 +178,12 @@ class _WeeklyChart extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Weekly hydration',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
               ),
               Text(
                 'Last 7 days',
-                style: TextStyle(
-                  color: Colors.white38,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Colors.white38, fontSize: 12),
               ),
             ],
           ),
@@ -251,10 +217,7 @@ class _WeeklyChart extends StatelessWidget {
                       ),
                       const Text(
                         '0.0L',
-                        style: TextStyle(
-                          color: Colors.white54,
-                          fontSize: 10,
-                        ),
+                        style: TextStyle(color: Colors.white54, fontSize: 10),
                       ),
                     ],
                   ),
@@ -272,12 +235,12 @@ class _WeeklyChart extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: List.generate(7, (index) {
                                 final value = values[index];
-                                final ratio =
-                                    (value / maximum).clamp(0.0, 1.0);
-                                final barHeight =
-                                    math.max(3.0, chartHeight * ratio);
-                                final reached =
-                                    value >= goal && value > 0;
+                                final ratio = (value / maximum).clamp(0.0, 1.0);
+                                final barHeight = math.max(
+                                  3.0,
+                                  chartHeight * ratio,
+                                );
+                                final reached = value >= goal && value > 0;
 
                                 return Expanded(
                                   child: Padding(
@@ -306,8 +269,9 @@ class _WeeklyChart extends StatelessWidget {
                                                     Color(0xFF238BFF),
                                                   ],
                                           ),
-                                          borderRadius:
-                                              BorderRadius.circular(10),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -422,10 +386,7 @@ class _InsightCard extends StatelessWidget {
               children: [
                 const Text(
                   'Hydration insight',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 5),
                 Text(
@@ -455,9 +416,7 @@ class _InsightCard extends StatelessWidget {
 }
 
 class _HistoryCard extends StatelessWidget {
-  const _HistoryCard({
-    required this.data,
-  });
+  const _HistoryCard({required this.data});
 
   final HydrationData data;
 
@@ -480,70 +439,60 @@ class _HistoryCard extends StatelessWidget {
         children: [
           const Text(
             'Recent history',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
           if (recent.isEmpty)
             const Text(
               'Your hydration history will appear here.',
-              style: TextStyle(
-                color: Colors.white54,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Colors.white54, fontSize: 13),
             )
           else
-            ...recent.map(
-              (entry) {
-                final amount = entry.value;
-                final percent = data.dailyGoal == 0
-                    ? 0
-                    : ((amount / data.dailyGoal) * 100).round();
+            ...recent.map((entry) {
+              final amount = entry.value;
+              final percent = data.dailyGoal == 0
+                  ? 0
+                  : ((amount / data.dailyGoal) * 100).round();
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 7),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.water_drop_rounded,
-                        color: Color(0xFF49C8FF),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 9),
-                      Expanded(
-                        child: Text(
-                          _formatDate(entry.key),
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${(amount / 1000).toStringAsFixed(1)} L',
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.water_drop_rounded,
+                      color: Color(0xFF49C8FF),
+                      size: 18,
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        _formatDate(entry.key),
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          color: Colors.white70,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(width: 10),
-                      SizedBox(
-                        width: 45,
-                        child: Text(
-                          '$percent%',
-                          textAlign: TextAlign.right,
-                          style: const TextStyle(
-                            color: Color(0xFF8DB5DA),
-                            fontSize: 12,
-                          ),
+                    ),
+                    Text(
+                      '${(amount / 1000).toStringAsFixed(1)} L',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(width: 10),
+                    SizedBox(
+                      width: 45,
+                      child: Text(
+                        '$percent%',
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(
+                          color: Color(0xFF8DB5DA),
+                          fontSize: 12,
                         ),
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                    ),
+                  ],
+                ),
+              );
+            }),
         ],
       ),
     );

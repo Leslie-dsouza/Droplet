@@ -1,4 +1,3 @@
-
 class ReminderSchedule {
   final int startHour;
   final int endHour;
@@ -30,32 +29,24 @@ class ReminderSchedule {
   DateTime? nextReminder(DateTime now) {
     if (intervalMinutes <= 0) return null;
 
-    var candidate = now.add(
-      Duration(minutes: intervalMinutes),
-    );
+    var candidate = now.add(Duration(minutes: intervalMinutes));
 
     for (var i = 0; i < 100; i++) {
       final inActiveHours =
-          candidate.hour >= startHour &&
-          candidate.hour < endHour;
+          candidate.hour >= startHour && candidate.hour < endHour;
 
       if (inActiveHours && !isQuietTime(candidate)) {
         return candidate;
       }
 
       // Try the next interval, up to roughly 8 days.
-      candidate = candidate.add(
-        Duration(minutes: intervalMinutes),
-      );
+      candidate = candidate.add(Duration(minutes: intervalMinutes));
     }
 
     return null;
   }
 
-  DateTime snoozeUntil(
-    DateTime now, {
-    int minutes = 15,
-  }) {
+  DateTime snoozeUntil(DateTime now, {int minutes = 15}) {
     final safeMinutes = minutes < 1 ? 1 : minutes;
     return now.add(Duration(minutes: safeMinutes));
   }

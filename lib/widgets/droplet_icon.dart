@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class DropletIcon extends StatefulWidget {
-  const DropletIcon({
-    super.key,
-    this.size = 150,
-  });
+  const DropletIcon({super.key, this.size = 150});
 
   final double size;
 
@@ -57,7 +54,8 @@ class _DropletIconState extends State<DropletIcon>
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF49C8FF).withValues(alpha: 0.24),
+                          color: const Color(0xFF49C8FF)
+                              .withValues(alpha: 0.24),
                           blurRadius: widget.size * 0.35,
                           spreadRadius: widget.size * 0.05,
                         ),
@@ -86,48 +84,17 @@ class _DropletPainter extends CustomPainter {
 
     final path = Path()
       ..moveTo(w * 0.50, h * 0.08)
-      ..cubicTo(
-        w * 0.39,
-        h * 0.20,
-        w * 0.22,
-        h * 0.39,
-        w * 0.22,
-        h * 0.55,
-      )
-      ..cubicTo(
-        w * 0.22,
-        h * 0.75,
-        w * 0.35,
-        h * 0.88,
-        w * 0.50,
-        h * 0.96,
-      )
-      ..cubicTo(
-        w * 0.65,
-        h * 0.88,
-        w * 0.78,
-        h * 0.75,
-        w * 0.78,
-        h * 0.55,
-      )
-      ..cubicTo(
-        w * 0.78,
-        h * 0.39,
-        w * 0.61,
-        h * 0.20,
-        w * 0.50,
-        h * 0.08,
-      )
+      ..cubicTo(w * 0.39, h * 0.20, w * 0.22, h * 0.39, w * 0.22, h * 0.55)
+      ..cubicTo(w * 0.22, h * 0.75, w * 0.35, h * 0.88, w * 0.50, h * 0.96)
+      ..cubicTo(w * 0.65, h * 0.88, w * 0.78, h * 0.75, w * 0.78, h * 0.55)
+      ..cubicTo(w * 0.78, h * 0.39, w * 0.61, h * 0.20, w * 0.50, h * 0.08)
       ..close();
 
     final paint = Paint()
       ..shader = const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [
-          Color(0xFF5EDBFF),
-          Color(0xFF22B8E8),
-        ],
+        colors: [Color(0xFF5EDBFF), Color(0xFF22B8E8)],
       ).createShader(Offset.zero & size);
 
     canvas.drawPath(path, paint);
@@ -136,35 +103,15 @@ class _DropletPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.16)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
 
-    canvas.drawCircle(
-      Offset(w * 0.40, h * 0.37),
-      w * 0.075,
-      highlight,
-    );
+    canvas.drawCircle(Offset(w * 0.40, h * 0.37), w * 0.075, highlight);
 
     final eyePaint = Paint()..color = const Color(0xFF06152E);
-    canvas.drawCircle(
-      Offset(w * 0.41, h * 0.55),
-      w * 0.055,
-      eyePaint,
-    );
-    canvas.drawCircle(
-      Offset(w * 0.59, h * 0.55),
-      w * 0.055,
-      eyePaint,
-    );
+    canvas.drawCircle(Offset(w * 0.41, h * 0.55), w * 0.055, eyePaint);
+    canvas.drawCircle(Offset(w * 0.59, h * 0.55), w * 0.055, eyePaint);
 
     final whitePaint = Paint()..color = Colors.white;
-    canvas.drawCircle(
-      Offset(w * 0.395, h * 0.535),
-      w * 0.017,
-      whitePaint,
-    );
-    canvas.drawCircle(
-      Offset(w * 0.575, h * 0.535),
-      w * 0.017,
-      whitePaint,
-    );
+    canvas.drawCircle(Offset(w * 0.395, h * 0.535), w * 0.017, whitePaint);
+    canvas.drawCircle(Offset(w * 0.575, h * 0.535), w * 0.017, whitePaint);
 
     final smile = Paint()
       ..color = const Color(0xFF06152E)
@@ -174,12 +121,7 @@ class _DropletPainter extends CustomPainter {
 
     final smilePath = Path()
       ..moveTo(w * 0.43, h * 0.65)
-      ..quadraticBezierTo(
-        w * 0.50,
-        h * 0.72,
-        w * 0.57,
-        h * 0.65,
-      );
+      ..quadraticBezierTo(w * 0.50, h * 0.72, w * 0.57, h * 0.65);
 
     canvas.drawPath(smilePath, smile);
   }

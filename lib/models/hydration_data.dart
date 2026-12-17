@@ -10,16 +10,20 @@ class DrinkLog {
   final DateTime timestamp;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'amountMl': amountMl,
-        'timestamp': timestamp.toIso8601String(),
-      };
+    'id': id,
+    'amountMl': amountMl,
+    'timestamp': timestamp.toIso8601String(),
+  };
 
   factory DrinkLog.fromJson(Map<String, dynamic> json) {
     return DrinkLog(
-      id: json['id']?.toString() ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      id:
+          json['id']?.toString() ??
+          DateTime.now().microsecondsSinceEpoch.toString(),
       amountMl: (json['amountMl'] as num?)?.toInt() ?? 0,
-      timestamp: DateTime.tryParse(json['timestamp']?.toString() ?? '') ?? DateTime.now(),
+      timestamp:
+          DateTime.tryParse(json['timestamp']?.toString() ?? '') ??
+          DateTime.now(),
     );
   }
 }
@@ -59,21 +63,27 @@ class ReminderRule {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'hour': hour,
-        'minute': minute,
-        'enabled': enabled,
-        'weekdays': weekdays,
-        'label': label,
-      };
+    'id': id,
+    'hour': hour,
+    'minute': minute,
+    'enabled': enabled,
+    'weekdays': weekdays,
+    'label': label,
+  };
 
   factory ReminderRule.fromJson(Map<String, dynamic> json) {
     final rawDays = json['weekdays'];
     final days = rawDays is List
-        ? rawDays.whereType<num>().map((e) => e.toInt()).where((e) => e >= 1 && e <= 7).toList()
+        ? rawDays
+              .whereType<num>()
+              .map((e) => e.toInt())
+              .where((e) => e >= 1 && e <= 7)
+              .toList()
         : <int>[];
     return ReminderRule(
-      id: (json['id'] as num?)?.toInt() ?? DateTime.now().microsecondsSinceEpoch,
+      id:
+          (json['id'] as num?)?.toInt() ??
+          DateTime.now().microsecondsSinceEpoch,
       hour: ((json['hour'] as num?)?.toInt() ?? 9).clamp(0, 23).toInt(),
       minute: ((json['minute'] as num?)?.toInt() ?? 0).clamp(0, 59).toInt(),
       enabled: json['enabled'] as bool? ?? true,
@@ -153,12 +163,22 @@ class HydrationData {
 
   int get remaining => (dailyGoal - todayIntake).clamp(0, dailyGoal).toInt();
 
-  int get todayGlasses => glassSize <= 0 ? 0 : (todayIntake / glassSize).round();
+  int get todayGlasses =>
+      glassSize <= 0 ? 0 : (todayIntake / glassSize).round();
 
   List<DrinkLog> get todayLogs {
-    final start = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+    final start = DateTime(
+      DateTime.now().year,
+      DateTime.now().month,
+      DateTime.now().day,
+    );
     final end = start.add(const Duration(days: 1));
-    return logs.where((log) => !log.timestamp.isBefore(start) && log.timestamp.isBefore(end)).toList()
+    return logs
+        .where(
+          (log) =>
+              !log.timestamp.isBefore(start) && log.timestamp.isBefore(end),
+        )
+        .toList()
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
   }
 
@@ -210,44 +230,56 @@ class HydrationData {
   }
 
   Map<String, dynamic> toJson() => {
-        'dailyGoal': dailyGoal,
-        'glassSize': glassSize,
-        'remindersEnabled': remindersEnabled,
-        'setupComplete': setupComplete,
-        'history': history,
-        'logs': logs.map((e) => e.toJson()).toList(),
-        'reminders': reminders.map((e) => e.toJson()).toList(),
-        'quietStartMinutes': quietStartMinutes,
-        'quietEndMinutes': quietEndMinutes,
-        'unit': unit,
-        'language': language,
-        'smartReminders': smartReminders,
-        'reminderSound': reminderSound,
-        'customCups': customCups,
-      };
+    'dailyGoal': dailyGoal,
+    'glassSize': glassSize,
+    'remindersEnabled': remindersEnabled,
+    'setupComplete': setupComplete,
+    'history': history,
+    'logs': logs.map((e) => e.toJson()).toList(),
+    'reminders': reminders.map((e) => e.toJson()).toList(),
+    'quietStartMinutes': quietStartMinutes,
+    'quietEndMinutes': quietEndMinutes,
+    'unit': unit,
+    'language': language,
+    'smartReminders': smartReminders,
+    'reminderSound': reminderSound,
+    'customCups': customCups,
+  };
 
   factory HydrationData.fromJson(Map<String, dynamic> json) {
     final rawHistory = json['history'];
     final parsedHistory = <String, int>{};
     if (rawHistory is Map) {
       for (final entry in rawHistory.entries) {
-        if (entry.value is num) parsedHistory[entry.key.toString()] = (entry.value as num).toInt();
+        if (entry.value is num)
+          parsedHistory[entry.key.toString()] = (entry.value as num).toInt();
       }
     }
 
     final rawLogs = json['logs'];
     final parsedLogs = rawLogs is List
-        ? rawLogs.whereType<Map>().map((e) => DrinkLog.fromJson(Map<String, dynamic>.from(e))).toList()
+        ? rawLogs
+              .whereType<Map>()
+              .map((e) => DrinkLog.fromJson(Map<String, dynamic>.from(e)))
+              .toList()
         : <DrinkLog>[];
 
     final rawReminders = json['reminders'];
     final parsedReminders = rawReminders is List
-        ? rawReminders.whereType<Map>().map((e) => ReminderRule.fromJson(Map<String, dynamic>.from(e))).toList()
+        ? rawReminders
+              .whereType<Map>()
+              .map((e) => ReminderRule.fromJson(Map<String, dynamic>.from(e)))
+              .toList()
         : HydrationData.defaults().reminders;
 
     final rawCups = json['customCups'];
     final cups = rawCups is List
-        ? rawCups.whereType<num>().map((e) => e.toInt()).where((e) => e > 0).toSet().toList()
+        ? rawCups
+              .whereType<num>()
+              .map((e) => e.toInt())
+              .where((e) => e > 0)
+              .toSet()
+              .toList()
         : HydrationData.defaults().customCups;
 
     return HydrationData(

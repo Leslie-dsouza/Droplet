@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/droplet_rewards.dart';
 
 class RewardsProgressCard extends StatelessWidget {
@@ -16,10 +16,8 @@ class RewardsProgressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final level = DropletRewards.calculateLevel(totalXp);
     final progress = DropletRewards.levelProgress(totalXp);
-    final badges =
-        DropletRewards.unlockedStreakBadges(currentStreak);
-    final nextMilestone =
-        DropletRewards.nextStreakMilestone(currentStreak);
+    final badges = DropletRewards.unlockedStreakBadges(currentStreak);
+    final nextMilestone = DropletRewards.nextStreakMilestone(currentStreak);
 
     return Container(
       width: double.infinity,
@@ -38,10 +36,7 @@ class RewardsProgressCard extends StatelessWidget {
             children: [
               const CircleAvatar(
                 backgroundColor: Color(0xFF00C2FF),
-                child: Icon(
-                  Icons.water_drop_rounded,
-                  color: Color(0xFF102C54),
-                ),
+                child: Icon(Icons.water_drop_rounded, color: Color(0xFF102C54)),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -58,9 +53,7 @@ class RewardsProgressCard extends StatelessWidget {
                     ),
                     Text(
                       '$totalXp XP earned',
-                      style: const TextStyle(
-                        color: Colors.white70,
-                      ),
+                      style: const TextStyle(color: Colors.white70),
                     ),
                   ],
                 ),
@@ -79,18 +72,13 @@ class RewardsProgressCard extends StatelessWidget {
               value: progress,
               minHeight: 9,
               backgroundColor: Colors.white12,
-              valueColor: const AlwaysStoppedAnimation(
-                Color(0xFF00C2FF),
-              ),
+              valueColor: const AlwaysStoppedAnimation(Color(0xFF00C2FF)),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             '${(progress * 100).round()}% to Level ${level + 1}',
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
           const SizedBox(height: 18),
           Text(
@@ -105,18 +93,12 @@ class RewardsProgressCard extends StatelessWidget {
             currentStreak >= nextMilestone
                 ? 'Milestone reached!'
                 : '${nextMilestone - currentStreak} days to your next milestone',
-            style: const TextStyle(
-              color: Color(0xFF83E5FF),
-              fontSize: 13,
-            ),
+            style: const TextStyle(color: Color(0xFF83E5FF), fontSize: 13),
           ),
           const SizedBox(height: 16),
           const Text(
             'Your badges',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 10),
           if (badges.isEmpty)

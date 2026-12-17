@@ -38,22 +38,40 @@ class GamificationCard extends StatelessWidget {
     final nextMilestone = currentStreak < 3
         ? 3
         : currentStreak < 7
-            ? 7
-            : currentStreak < 14
-                ? 14
-                : 30;
-    final daysRemaining =
-        (nextMilestone - currentStreak).clamp(0, nextMilestone);
+        ? 7
+        : currentStreak < 14
+        ? 14
+        : 30;
+    final daysRemaining = (nextMilestone - currentStreak).clamp(
+      0,
+      nextMilestone,
+    );
 
     final achievements = <_Achievement>[
-      _Achievement('First Drop', 'Complete your daily goal once',
-          Icons.water_drop_rounded, _completedDays >= 1),
-      _Achievement('3-Day Flow', 'Reach a 3-day streak',
-          Icons.local_fire_department_rounded, currentStreak >= 3),
-      _Achievement('Week of Wins', 'Reach a 7-day streak',
-          Icons.emoji_events_rounded, currentStreak >= 7),
-      _Achievement('Hydration Hero', 'Complete your goal 10 times',
-          Icons.workspace_premium_rounded, _completedDays >= 10),
+      _Achievement(
+        'First Drop',
+        'Complete your daily goal once',
+        Icons.water_drop_rounded,
+        _completedDays >= 1,
+      ),
+      _Achievement(
+        '3-Day Flow',
+        'Reach a 3-day streak',
+        Icons.local_fire_department_rounded,
+        currentStreak >= 3,
+      ),
+      _Achievement(
+        'Week of Wins',
+        'Reach a 7-day streak',
+        Icons.emoji_events_rounded,
+        currentStreak >= 7,
+      ),
+      _Achievement(
+        'Hydration Hero',
+        'Complete your goal 10 times',
+        Icons.workspace_premium_rounded,
+        _completedDays >= 10,
+      ),
     ];
 
     return Container(
@@ -91,26 +109,38 @@ class GamificationCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Your Hydration Journey',
-                        style: TextStyle(
-                            fontSize: 17, fontWeight: FontWeight.w800)),
+                    Text(
+                      'Your Hydration Journey',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                     SizedBox(height: 3),
-                    Text('Every completed goal earns progress',
-                        style: TextStyle(color: Colors.white60, fontSize: 12)),
+                    Text(
+                      'Every completed goal earns progress',
+                      style: TextStyle(color: Colors.white60, fontSize: 12),
+                    ),
                   ],
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 7,
+                ),
                 decoration: BoxDecoration(
                   color: _cyan.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text('LVL $_level',
-                    style: const TextStyle(
-                        color: _cyan,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 12)),
+                child: Text(
+                  'LVL $_level',
+                  style: const TextStyle(
+                    color: _cyan,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12,
+                  ),
+                ),
               ),
             ],
           ),
@@ -118,15 +148,24 @@ class GamificationCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Icon(Icons.stars_rounded,
-                  color: Color(0xFFFFD166), size: 25),
+              const Icon(
+                Icons.stars_rounded,
+                color: Color(0xFFFFD166),
+                size: 25,
+              ),
               const SizedBox(width: 8),
-              Text('$_xp XP',
-                  style: const TextStyle(
-                      fontSize: 25, fontWeight: FontWeight.w900)),
+              Text(
+                '$_xp XP',
+                style: const TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
               const Spacer(),
-              Text('$_xpIntoLevel / 100 to next level',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              Text(
+                '$_xpIntoLevel / 100 to next level',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -168,19 +207,24 @@ class GamificationCard extends StatelessWidget {
                         ? 'Today’s goal complete — you earned 25 XP!'
                         : '$daysRemaining more day${daysRemaining == 1 ? '' : 's'} to your next streak milestone',
                     style: const TextStyle(
-                        fontWeight: FontWeight.w600, fontSize: 12),
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          const Text('ACHIEVEMENTS',
-              style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 11,
-                  letterSpacing: 1.3,
-                  fontWeight: FontWeight.w800)),
+          const Text(
+            'ACHIEVEMENTS',
+            style: TextStyle(
+              color: Colors.white54,
+              fontSize: 11,
+              letterSpacing: 1.3,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -212,16 +256,21 @@ class GamificationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(achievement.icon,
-                color: achievement.unlocked ? _cyan : Colors.white54,
-                size: 23),
+            Icon(
+              achievement.icon,
+              color: achievement.unlocked ? _cyan : Colors.white54,
+              size: 23,
+            ),
             const SizedBox(height: 8),
-            Text(achievement.title,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w800, fontSize: 12)),
+            Text(
+              achievement.title,
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+            ),
             const SizedBox(height: 3),
-            Text(achievement.unlocked ? 'Unlocked' : achievement.description,
-                style: const TextStyle(color: Colors.white60, fontSize: 10)),
+            Text(
+              achievement.unlocked ? 'Unlocked' : achievement.description,
+              style: const TextStyle(color: Colors.white60, fontSize: 10),
+            ),
           ],
         ),
       ),
@@ -230,8 +279,7 @@ class GamificationCard extends StatelessWidget {
 }
 
 class _Achievement {
-  const _Achievement(
-      this.title, this.description, this.icon, this.unlocked);
+  const _Achievement(this.title, this.description, this.icon, this.unlocked);
 
   final String title;
   final String description;

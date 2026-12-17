@@ -60,10 +60,7 @@ class _WaterProgressState extends State<WaterProgress>
                 child: child,
               );
             },
-            child: _TankCenterText(
-              intake: widget.intake,
-              goal: widget.goal,
-            ),
+            child: _TankCenterText(intake: widget.intake, goal: widget.goal),
           );
         },
       ),
@@ -72,10 +69,7 @@ class _WaterProgressState extends State<WaterProgress>
 }
 
 class _TankCenterText extends StatelessWidget {
-  const _TankCenterText({
-    required this.intake,
-    required this.goal,
-  });
+  const _TankCenterText({required this.intake, required this.goal});
 
   final int intake;
   final int goal;
@@ -107,19 +101,13 @@ class _TankCenterText extends StatelessWidget {
             const SizedBox(height: 8),
             const Text(
               'ml today',
-              style: TextStyle(
-                color: Colors.white60,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Colors.white60, fontSize: 13),
             ),
             const SizedBox(height: 5),
             Text(
               '${goal == 0 ? 0 : (intake / 250).round()}/'
               '${goal == 0 ? 0 : (goal / 250).round()} glasses',
-              style: const TextStyle(
-                color: Colors.white24,
-                fontSize: 11,
-              ),
+              style: const TextStyle(color: Colors.white24, fontSize: 11),
             ),
           ],
         ),
@@ -129,10 +117,7 @@ class _TankCenterText extends StatelessWidget {
 }
 
 class _WaterTankPainter extends CustomPainter {
-  _WaterTankPainter({
-    required this.progress,
-    required this.wavePhase,
-  });
+  _WaterTankPainter({required this.progress, required this.wavePhase});
 
   final double progress;
   final double wavePhase;
@@ -141,10 +126,7 @@ class _WaterTankPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final radius = size.width * 0.43;
-    final circleRect = Rect.fromCircle(
-      center: center,
-      radius: radius,
-    );
+    final circleRect = Rect.fromCircle(center: center, radius: radius);
 
     // Soft outer glow.
     final glow = Paint()
@@ -160,18 +142,13 @@ class _WaterTankPainter extends CustomPainter {
       ..shader = const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [
-          Color(0xFF162E59),
-          Color(0xFF10244A),
-        ],
+        colors: [Color(0xFF162E59), Color(0xFF10244A)],
       ).createShader(circleRect);
 
     canvas.drawCircle(center, radius, tankPaint);
 
     canvas.save();
-    canvas.clipPath(
-      Path()..addOval(circleRect),
-    );
+    canvas.clipPath(Path()..addOval(circleRect));
 
     final top = center.dy - radius;
     final bottom = center.dy + radius;
@@ -192,10 +169,9 @@ class _WaterTankPainter extends CustomPainter {
       x <= center.dx + radius + 10;
       x += 3
     ) {
-      final y = waterTop +
-          math.sin(
-                ((x - center.dx) / waveLength) * math.pi * 2 + wavePhase,
-              ) *
+      final y =
+          waterTop +
+          math.sin(((x - center.dx) / waveLength) * math.pi * 2 + wavePhase) *
               waveAmplitude;
       waterPath.lineTo(x, y);
     }
@@ -205,21 +181,19 @@ class _WaterTankPainter extends CustomPainter {
       ..close();
 
     final waterPaint = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          Color(0xFF58B8DC),
-          Color(0xFF42A9D2),
-        ],
-      ).createShader(
-        Rect.fromLTRB(
-          center.dx - radius,
-          waterTop,
-          center.dx + radius,
-          bottom,
-        ),
-      );
+      ..shader =
+          const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF58B8DC), Color(0xFF42A9D2)],
+          ).createShader(
+            Rect.fromLTRB(
+              center.dx - radius,
+              waterTop,
+              center.dx + radius,
+              bottom,
+            ),
+          );
 
     canvas.drawPath(waterPath, waterPaint);
 
@@ -233,7 +207,8 @@ class _WaterTankPainter extends CustomPainter {
       x <= center.dx + radius + 10;
       x += 3
     ) {
-      final y = waterTop +
+      final y =
+          waterTop +
           2 +
           math.sin(
                 ((x - center.dx) / waveLength) * math.pi * 2 +
@@ -268,10 +243,7 @@ class _WaterTankPainter extends CustomPainter {
       ..strokeWidth = 6
       ..strokeCap = StrokeCap.round
       ..shader = const LinearGradient(
-        colors: [
-          Color(0xFF49C8FF),
-          Color(0xFF1FC7D4),
-        ],
+        colors: [Color(0xFF49C8FF), Color(0xFF1FC7D4)],
       ).createShader(circleRect);
 
     canvas.drawArc(
@@ -283,14 +255,7 @@ class _WaterTankPainter extends CustomPainter {
     );
 
     // Small animated-looking droplet mascot at the top.
-    _drawMascot(
-      canvas,
-      Offset(
-        center.dx,
-        top + 9,
-      ),
-      radius,
-    );
+    _drawMascot(canvas, Offset(center.dx, top + 9), radius);
   }
 
   void _drawMascot(Canvas canvas, Offset center, double radius) {
@@ -317,8 +282,7 @@ class _WaterTankPainter extends CustomPainter {
       )
       ..close();
 
-    final paint = Paint()
-      ..color = const Color(0xFF49C8FF);
+    final paint = Paint()..color = const Color(0xFF49C8FF);
 
     canvas.drawPath(path, paint);
 

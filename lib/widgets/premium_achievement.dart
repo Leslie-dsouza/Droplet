@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class PremiumAchievement extends StatefulWidget {
@@ -16,8 +15,7 @@ class PremiumAchievement extends StatefulWidget {
   });
 
   @override
-  State<PremiumAchievement> createState() =>
-      _PremiumAchievementState();
+  State<PremiumAchievement> createState() => _PremiumAchievementState();
 }
 
 class _PremiumAchievementState extends State<PremiumAchievement>
@@ -35,15 +33,9 @@ class _PremiumAchievementState extends State<PremiumAchievement>
       duration: const Duration(milliseconds: 700),
     );
 
-    _scale = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.elasticOut,
-    );
+    _scale = CurvedAnimation(parent: _controller, curve: Curves.elasticOut);
 
-    _fade = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeIn,
-    );
+    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
 
     _controller.forward();
   }
@@ -66,10 +58,7 @@ class _PremiumAchievementState extends State<PremiumAchievement>
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [
-                  Color(0xFF102C54),
-                  Color(0xFF087EAC),
-                ],
+                colors: [Color(0xFF102C54), Color(0xFF087EAC)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -85,11 +74,7 @@ class _PremiumAchievementState extends State<PremiumAchievement>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  widget.icon,
-                  size: 58,
-                  color: const Color(0xFFFFD166),
-                ),
+                Icon(widget.icon, size: 58, color: const Color(0xFFFFD166)),
                 const SizedBox(height: 14),
                 Text(
                   widget.title,
@@ -104,15 +89,12 @@ class _PremiumAchievementState extends State<PremiumAchievement>
                 Text(
                   widget.message,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 15,
-                  ),
+                  style: const TextStyle(color: Colors.white70, fontSize: 15),
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
-                  onPressed: widget.onClose ??
-                      () => Navigator.of(context).maybePop(),
+                  onPressed:
+                      widget.onClose ?? () => Navigator.of(context).maybePop(),
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF00C2FF),
                     foregroundColor: const Color(0xFF06213D),
@@ -141,11 +123,7 @@ Future<void> showPremiumAchievement(
     builder: (_) => Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      child: PremiumAchievement(
-        title: title,
-        message: message,
-        icon: icon,
-      ),
+      child: PremiumAchievement(title: title, message: message, icon: icon),
     ),
   );
 }

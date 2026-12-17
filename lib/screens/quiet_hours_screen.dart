@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/hydration_data.dart';
 
 class QuietHoursScreen extends StatefulWidget {
-  const QuietHoursScreen({
-    super.key,
-    required this.data,
-    required this.onSave,
-  });
+  const QuietHoursScreen({super.key, required this.data, required this.onSave});
 
   final HydrationData data;
   final Future<void> Function(HydrationData data) onSave;
@@ -29,10 +25,7 @@ class _QuietHoursScreenState extends State<QuietHoursScreen> {
   }
 
   TimeOfDay _fromMinutes(int minutes) {
-    return TimeOfDay(
-      hour: (minutes ~/ 60) % 24,
-      minute: minutes % 60,
-    );
+    return TimeOfDay(hour: (minutes ~/ 60) % 24, minute: minutes % 60);
   }
 
   Future<void> _pick(bool isStart) async {
@@ -64,9 +57,7 @@ class _QuietHoursScreenState extends State<QuietHoursScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Quiet hours'),
-      ),
+      appBar: AppBar(title: const Text('Quiet hours')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -87,10 +78,7 @@ class _QuietHoursScreenState extends State<QuietHoursScreen> {
                 const Text(
                   'Mute reminders while you sleep',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 18),
 
@@ -124,9 +112,7 @@ class _QuietHoursScreenState extends State<QuietHoursScreen> {
                   'Reminders inside this period are skipped when '
                   'Droplet schedules notifications.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white54,
-                  ),
+                  style: TextStyle(color: Colors.white54),
                 ),
               ],
             ),

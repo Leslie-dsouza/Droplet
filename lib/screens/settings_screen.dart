@@ -79,11 +79,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _open(Widget page) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => page,
-      ),
-    );
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
 
     if (mounted) {
       setState(_sync);
@@ -98,10 +94,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           const Text(
             'Settings',
-            style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
           ),
 
           const SizedBox(height: 22),
@@ -167,12 +160,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Hydration reminders'),
                   subtitle: Text(
-                    _reminders
-                        ? 'Active schedule'
-                        : 'Reminders are off',
-                    style: const TextStyle(
-                      color: Colors.white54,
-                    ),
+                    _reminders ? 'Active schedule' : 'Reminders are off',
+                    style: const TextStyle(color: Colors.white54),
                   ),
                   value: _reminders,
                   onChanged: (value) {
@@ -191,13 +180,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: const Text('Reminder schedule'),
                   subtitle: Text(
                     '${widget.data.reminders.where((r) => r.enabled).length} active reminders',
-                    style: const TextStyle(
-                      color: Colors.white54,
-                    ),
+                    style: const TextStyle(color: Colors.white54),
                   ),
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
                     _open(
                       ReminderScheduleScreen(
@@ -221,13 +206,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: const Text('Quiet hours'),
                   subtitle: Text(
                     '${_formatMinutes(widget.data.quietStartMinutes)} – ${_formatMinutes(widget.data.quietEndMinutes)}',
-                    style: const TextStyle(
-                      color: Colors.white54,
-                    ),
+                    style: const TextStyle(color: Colors.white54),
                   ),
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
                     _open(
                       QuietHoursScreen(
@@ -240,14 +221,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
-                    'Adaptive / smart reminders',
-                  ),
+                  title: const Text('Adaptive / smart reminders'),
                   subtitle: const Text(
                     'Premium pace-aware nudges',
-                    style: TextStyle(
-                      color: Colors.white54,
-                    ),
+                    style: TextStyle(color: Colors.white54),
                   ),
                   value: _smart,
                   onChanged: (value) {
@@ -287,19 +264,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: const Text('Cup & Bottle Sizes'),
                   subtitle: const Text(
                     'Choose and add your own cups or bottles',
-                    style: TextStyle(
-                      color: Colors.white54,
-                    ),
+                    style: TextStyle(color: Colors.white54),
                   ),
-                  trailing: const Icon(
-                    Icons.chevron_right_rounded,
-                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
                     _open(
-                      CupSizesScreen(
-                        data: widget.data,
-                        onSave: widget.onSave,
-                      ),
+                      CupSizesScreen(data: widget.data, onSave: widget.onSave),
                     );
                   },
                 ),
@@ -309,18 +279,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 // UNIT
                 DropdownButtonFormField<String>(
                   initialValue: _unit,
-                  decoration: const InputDecoration(
-                    labelText: 'Unit',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Unit'),
                   items: const [
                     DropdownMenuItem(
                       value: 'ml',
                       child: Text('Milliliters (ml)'),
                     ),
-                    DropdownMenuItem(
-                      value: 'L',
-                      child: Text('Liters (L)'),
-                    ),
+                    DropdownMenuItem(value: 'L', child: Text('Liters (L)')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -336,22 +301,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 // LANGUAGE
                 DropdownButtonFormField<String>(
                   initialValue: _language,
-                  decoration: const InputDecoration(
-                    labelText: 'Language',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Language'),
                   items: const [
-                    DropdownMenuItem(
-                      value: 'English',
-                      child: Text('English'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'Kannada',
-                      child: Text('Kannada'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'Hindi',
-                      child: Text('Hindi'),
-                    ),
+                    DropdownMenuItem(value: 'English', child: Text('English')),
+                    DropdownMenuItem(value: 'Kannada', child: Text('Kannada')),
+                    DropdownMenuItem(value: 'Hindi', child: Text('Hindi')),
                   ],
                   onChanged: (value) {
                     if (value != null) {
@@ -372,14 +326,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             height: 54,
             child: FilledButton.icon(
               onPressed: _save,
-              icon: const Icon(
-                Icons.save_rounded,
-              ),
+              icon: const Icon(Icons.save_rounded),
               label: const Text(
                 'Save settings',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
           ),
@@ -420,9 +370,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 await widget.onReset();
               }
             },
-            icon: const Icon(
-              Icons.restart_alt_rounded,
-            ),
+            icon: const Icon(Icons.restart_alt_rounded),
             label: const Text('Reset app data'),
           ),
         ],
@@ -439,10 +387,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 }
 
 class _Section extends StatelessWidget {
-  const _Section({
-    required this.title,
-    required this.child,
-  });
+  const _Section({required this.title, required this.child});
 
   final String title;
   final Widget child;
@@ -454,19 +399,14 @@ class _Section extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF102A4A),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: Colors.white10,
-        ),
+        border: Border.all(color: Colors.white10),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
           child,
